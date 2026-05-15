@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+
+            background:#f2f2f2;
+        }
+
+        .container{
+
+            width:500px;
+
+            margin:80px auto;
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:12px;
+
+            box-shadow:0 0 15px rgba(0,0,0,0.2);
+
+            text-align:center;
+        }
+
+        h1{
+
+            color:#333;
+
+            margin-bottom:15px;
+
+            font-size:45px;
+        }
+
+        h2{
+
+            color:#666;
+
+            margin-bottom:40px;
+
+            font-weight:normal;
+        }
+
+        .buttons a{
+
+            display:block;
+
+            margin:20px 0;
+
+            padding:15px;
+
+            background:blue;
+
+            color:white;
+
+            text-decoration:none;
+
+            border-radius:8px;
+
+            font-size:18px;
+
+            transition:0.3s;
+        }
+
+        .buttons a:hover{
+
+            background:darkblue;
+
+            transform:scale(1.02);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            Hi {{ request.user.username }} 👋
+        </h1>
+
+        <h2>
+            Welcome to your dashboard!
+        </h2>
+
+        <div class="buttons">
+
+            <a href="{% url 'apply_leave' %}">
+                Apply Leave
+            </a>
+
+            <a href="{% url 'leave_history' %}">
+                Leave History
+            </a>
+
+            <a href="{% url 'student_profile' %}">
+                View Profile
+            </a>
+
+            <a href="/logout/">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
