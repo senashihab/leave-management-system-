@@ -2,193 +2,513 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
     <title>Admin Dashboard</title>
+
     <style>
+
         *{
             margin:0;
             padding:0;
             box-sizing:border-box;
-            font-family:Arial, sans-serif;
+            font-family:'Poppins', sans-serif;
         }
 
         body{
-            background:#f2f2f2;
-            padding:30px;
+
+            min-height:100vh;
+
+            background:
+            linear-gradient(
+                135deg,
+                #fff1f7,
+                #ffe4ee
+            );
+
+            padding:40px 20px;
         }
 
         .container{
+
             width:95%;
+
+            max-width:1400px;
+
             margin:auto;
         }
 
-        h1{
-            text-align:center;
-            margin-bottom:40px;
-            color:#333;
-            font-size:40px;
-        }
+        /* HEADER */
 
-        /* TABLE */
-        table{
-            width:100%;
-            border-collapse:collapse;
+        .header{
+
             background:white;
-            box-shadow:0 0 10px rgba(0,0,0,0.1);
-            border-radius:10px;
+
+            border-radius:32px;
+
+            padding:45px;
+
+            text-align:center;
+
+            margin-bottom:35px;
+
+            box-shadow:
+            0 20px 60px rgba(236,72,153,0.10),
+            0 8px 25px rgba(0,0,0,0.05);
+
+            position:relative;
+
             overflow:hidden;
         }
 
-        th{
-            background:blue;
+        .header::before{
+
+            content:"";
+
+            position:absolute;
+
+            top:-120px;
+
+            right:-120px;
+
+            width:260px;
+
+            height:260px;
+
+            background:
+            linear-gradient(
+                135deg,
+                #f472b6,
+                #ec4899
+            );
+
+            border-radius:50%;
+
+            opacity:0.12;
+        }
+
+        .header::after{
+
+            content:"";
+
+            position:absolute;
+
+            bottom:-100px;
+
+            left:-100px;
+
+            width:220px;
+
+            height:220px;
+
+            background:
+            linear-gradient(
+                135deg,
+                #f9a8d4,
+                #f472b6
+            );
+
+            border-radius:50%;
+
+            opacity:0.10;
+        }
+
+        .header-content{
+
+            position:relative;
+
+            z-index:2;
+        }
+
+        .badge{
+
+            width:75px;
+
+            height:75px;
+
+            margin:auto;
+
+            margin-bottom:20px;
+
+            border-radius:22px;
+
+            background:
+            linear-gradient(
+                135deg,
+                #ec4899,
+                #f472b6
+            );
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
             color:white;
-            padding:18px;
-            font-size:18px;
+
+            font-size:28px;
+
+            font-weight:bold;
+
+            box-shadow:
+            0 10px 25px rgba(236,72,153,0.25);
+        }
+
+        h1{
+
+            font-size:40px;
+
+            color:#4a044e;
+
+            margin-bottom:10px;
+
+            font-weight:700;
+        }
+
+        .sub{
+
+            color:#9d174d;
+
+            font-size:16px;
+        }
+
+        /* TABLE */
+
+        .table-container{
+
+            background:white;
+
+            border-radius:32px;
+
+            overflow:hidden;
+
+            box-shadow:
+            0 20px 60px rgba(236,72,153,0.10),
+            0 8px 25px rgba(0,0,0,0.05);
+        }
+
+        table{
+
+            width:100%;
+
+            border-collapse:collapse;
+        }
+
+        th{
+
+            background:
+            linear-gradient(
+                135deg,
+                #ec4899,
+                #f472b6
+            );
+
+            color:white;
+
+            padding:22px;
+
+            font-size:17px;
+
+            font-weight:600;
         }
 
         td{
-            padding:15px;
+
+            padding:20px;
+
             text-align:center;
-            border-bottom:1px solid #ddd;
+
+            border-bottom:1px solid #fce7f3;
+
+            color:#4b5563;
+
+            font-size:15px;
         }
 
         tr:hover{
-            background:#f9f9f9;
+
+            background:#fff5fa;
         }
 
-        /* STATUS COLORS */
-
-        .pending{
-            color:orange;
-            font-weight:bold;
-        }
+        /* STATUS */
 
         .approved{
-            color:green;
-            font-weight:bold;
+
+            color:#16a34a;
+
+            font-weight:600;
+        }
+
+        .pending{
+
+            color:#ea580c;
+
+            font-weight:600;
         }
 
         .rejected{
-            color:red;
-            font-weight:bold;
+
+            color:#dc2626;
+
+            font-weight:600;
         }
 
         /* BUTTONS */
 
         .approve-btn{
-            background:green;
-            color:white;
-            padding:10px 15px;
+
+            display:inline-block;
+
+            padding:12px 18px;
+
+            border-radius:14px;
+
             text-decoration:none;
-            border-radius:5px;
-            margin-right:5px;
+
+            background:
+            linear-gradient(
+                135deg,
+                #22c55e,
+                #16a34a
+            );
+
+            color:white;
+
+            font-size:14px;
+
+            font-weight:600;
+
+            transition:0.3s;
+
+            box-shadow:
+            0 10px 20px rgba(34,197,94,0.18);
         }
 
         .approve-btn:hover{
-            background:darkgreen;
+
+            transform:translateY(-3px);
         }
 
         .reject-btn{
-            background:red;
-            color:white;
-            padding:10px 15px;
+
+            display:inline-block;
+
+            padding:12px 18px;
+
+            border-radius:14px;
+
             text-decoration:none;
-            border-radius:5px;
+
+            background:
+            linear-gradient(
+                135deg,
+                #fb7185,
+                #e11d48
+            );
+
+            color:white;
+
+            font-size:14px;
+
+            font-weight:600;
+
+            transition:0.3s;
+
+            margin-left:10px;
+
+            box-shadow:
+            0 10px 20px rgba(225,29,72,0.18);
         }
 
         .reject-btn:hover{
-            background:darkred;
+
+            transform:translateY(-3px);
         }
 
+        /* LOGOUT */
+
         .logout{
+
             display:block;
-            width:250px;
-            margin:30px auto;
+
+            width:280px;
+
+            margin:35px auto;
+
+            padding:18px;
+
             text-align:center;
-            background:blue;
-            color:white;
-            padding:15px;
+
             text-decoration:none;
-            border-radius:8px;
-            font-size:18px;
+
+            border-radius:20px;
+
+            background:
+            linear-gradient(
+                135deg,
+                #ec4899,
+                #f472b6
+            );
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:600;
+
+            transition:0.3s;
+
+            box-shadow:
+            0 15px 30px rgba(236,72,153,0.20);
         }
 
         .logout:hover{
 
-            background:darkblue;
+            transform:translateY(-3px);
         }
 
     </style>
+
 </head>
 
 <body>
+
     <div class="container">
-        <h1>
-            Admin Dashboard
-        </h1>
-        <table>
-            <tr>
-                <th>Student</th>
-                <th>Reason</th>
-                <th>From Date</th>
-                <th>To Date</th>
-                <th>Status</th>
-                <th>Actions</th>
-            </tr>
-            {% for leave in leaves %}
-            <tr>
-                <td>
-                    {{ leave.student.user.username }}
-                </td>
-                <td>
-                    {{ leave.reason }}
-                </td>
-                <td>
-                    {{ leave.from_date }}
-                </td>
-                <td>
-                    {{ leave.to_date }}
-                </td>
-                <td>
-                    {% if leave.status == 'Pending' %}
-                        <span class="pending">
-                            {{ leave.status }}
-                        </span>
-                    {% elif leave.status == 'Approved' %}
-                        <span class="approved">
-                            {{ leave.status }}
-                        </span>
 
-                    {% else %}
-                        <span class="rejected">
-                            {{ leave.status }}
-                        </span>
+        <!-- HEADER -->
 
-                    {% endif %}
-                </td>
+        <div class="header">
 
-                <td>
-                    <a href="{% url 'approve_leave' leave.id %}"
-                       class="approve-btn">
-                        Approve
-                    </a>
+            <div class="header-content">
 
-                    <a href="{% url 'reject_leave' leave.id %}"
-                       class="reject-btn">
-                        Reject
-                    </a>
+                <div class="badge">
+                    A.D
+                </div>
 
-                </td>
-            </tr>
-            {% endfor %}
-        </table>
+                <h1>
+                    Admin Dashboard
+                </h1>
+
+                <div class="sub">
+                    View and manage student leave requests
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="table-container">
+
+            <table>
+
+                <tr>
+
+                    <th>Student</th>
+
+                    <th>Reason</th>
+
+                    <th>From Date</th>
+
+                    <th>To Date</th>
+
+                    <th>Status</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+                {% for leave in leaves %}
+
+                <tr>
+
+                    <td>
+                        {{ leave.student.user.username }}
+                    </td>
+
+                    <td>
+                        {{ leave.reason }}
+                    </td>
+
+                    <td>
+                        {{ leave.from_date }}
+                    </td>
+
+                    <td>
+                        {{ leave.to_date }}
+                    </td>
+
+                    <td>
+
+                        {% if leave.status == 'Approved' %}
+
+                            <span class="approved">
+
+                                {{ leave.status }}
+
+                            </span>
+
+                        {% elif leave.status == 'Rejected' %}
+
+                            <span class="rejected">
+
+                                {{ leave.status }}
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="pending">
+
+                                {{ leave.status }}
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'approve_leave' leave.id %}"
+                           class="approve-btn">
+
+                            Approve
+
+                        </a>
+
+                        <a href="{% url 'reject_leave' leave.id %}"
+                           class="reject-btn">
+
+                            Reject
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
 
         <a href="/logout/"
            class="logout">
+
             Logout
+
         </a>
+
     </div>
+
 </body>
+
 </html>
